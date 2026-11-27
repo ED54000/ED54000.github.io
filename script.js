@@ -97,33 +97,36 @@ document.addEventListener('DOMContentLoaded', () => {
         statsObserver.observe(statsSection);
     }
 
-    // Fetch GitHub repositories count
     async function fetchGitHubRepos() {
         try {
             const response = await fetch('https://api.github.com/users/ED54000');
             const data = await response.json();
             const reposElement = document.getElementById('github-repos');
             if (reposElement && data.public_repos) {
-                reposElement.textContent = data.public_repos + '+';
+                reposElement.setAttribute('data-target', data.public_repos);
+                if (animated) {
+                    reposElement.textContent = data.public_repos + '+';
+                }
             }
         } catch (error) {
             console.log('GitHub API not available, keeping static value');
             const reposElement = document.getElementById('github-repos');
-            if (reposElement) {
+            if (reposElement && animated) {
                 reposElement.textContent = '34+';
             }
         }
     }
 
-    // Call when DOM is loaded
     fetchGitHubRepos();
 
-    window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
-        const hero = document.querySelector('.hero::before');
-        if (hero && scrolled < window.innerHeight) {
-            document.querySelector('.hero').style.transform = `translateY(${scrolled * 0.4}px)`;
-        }
+    // NOUVEAU : Accessibilité clavier (Entrée / Espace) pour les cartes de la timeline
+    document.querySelectorAll('.timeline-item[role="button"]').forEach(item => {
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                item.click();
+            }
+        });
     });
 
     const progressBar = document.createElement('div');
@@ -158,6 +161,37 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+// NOUVEAU : Fonction de copie rapide de l'adresse email
+function copyEmail() {
+    const email = "eloi.duchene@gmail.com";
+    const btn = document.getElementById("copy-email-btn");
+    if (!btn) return;
+
+    const showSuccess = () => {
+        const originalText = btn.textContent;
+        btn.textContent = "Email copié ! ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.classList.remove("copied");
+        }, 2500);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(showSuccess);
+    } else {
+        const textArea = document.createElement("textarea");
+        textArea.value = email;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+        showSuccess();
+    }
+}
 
 function openModal(modalId) {
     const modal = document.getElementById(modalId);

@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="grain"></div>
@@ -21,7 +21,7 @@
             <a href="#experience">Expérience</a>
             <a href="#competences">Compétences</a>
             <a href="#projets">Projets</a>
-            <a href="#contact">Contact</a>
+            <a href="#certification">Certifications</a>
         </div>
         <button id="theme-toggle" class="theme-toggle" aria-label="Basculer le thème">🌙</button>
     </div>
@@ -33,7 +33,7 @@
             <div class="hero-text">
                 <div class="availability-badge">
                     <span class="pulse"></span>
-                    Recherche d'alternance · 3 ans
+                    Recherche de stage · Février – Juin 2027 (4 à 5 mois)
                 </div>
                 <h1 class="name">
                     <span class="first-name">Éloi</span>
@@ -42,7 +42,9 @@
                 <p class="tagline">Étudiant Ingénieur en Système Numérique</p>
                 <div class="hero-actions">
                     <a href="cv-eloi-duchene.pdf" download="CV-Eloi-Duchene.pdf" class="btn btn-primary">Télécharger le CV</a>
-                    <a href="mailto:eloi.duchene@gmail.com" class="btn btn-primary btn-submit">Me contacter </a>
+                    <button type="button" id="copy-email-btn" class="btn btn-secondary" onclick="copyEmail()">
+                        Copier mon email
+                    </button>
                 </div>
             </div>
             <div class="hero-contact">
@@ -60,11 +62,11 @@
                         <span>eloi-duchene</span>
                     </a>
                     <a href="https://github.com/ED54000" target="_blank" rel="noopener noreferrer" class="contact-item" aria-label="GitHub">
-                        <span class="icon">§</span>
+                        <span class="icon">GH</span>
                         <span>ED54000</span>
                     </a>
                 </div>
-                <p class="location">Le Syndicat, France</p>
+                <p class="location">Nancy / Vandœuvre-lès-Nancy · Permis B (véhiculé)</p>
             </div>
         </div>
     </div>
@@ -75,11 +77,12 @@
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-item">
-                    <span class="stat-number" data-target="10">0</span>
-                    <span class="stat-label">Langages maîtrisés</span>
+                    <!-- MIS À JOUR : 11 langages avec l'ajout de C++ -->
+                    <span class="stat-number" data-target="11">0</span>
+                    <span class="stat-label">Langages & technos</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number" data-target="34">0</span>
+                    <span class="stat-number" id="github-repos" data-target="34">0</span>
                     <span class="stat-label">Dépôts GitHub</span>
                 </div>
                 <div class="stat-item">
@@ -97,9 +100,9 @@
     <section class="section section-education" id="parcours">
         <div class="container">
             <h2 class="section-title">Parcours académique</h2>
-            <p class="section-subtitle">Cliquez sur un élément pour voir les détails.</p>
+            <p class="section-subtitle">Cliquez sur une étape pour afficher le détail du programme.</p>
             <div class="timeline">
-                <div class="timeline-item" onclick="openModal('modal-ensem')">
+                <div class="timeline-item" role="button" tabindex="0" onclick="openModal('modal-ensem')" style="cursor: pointer;">
                     <div class="timeline-marker"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
@@ -108,9 +111,10 @@
                         </div>
                         <p class="timeline-location">Vandœuvre-lès-Nancy</p>
                         <p class="timeline-description">École d'ingénieurs avec la formation ISN (Ingénieur en Système Numérique).</p>
+                        <span class="timeline-more">Voir les détails →</span>
                     </div>
                 </div>
-                <div class="timeline-item" onclick="openModal('modal-iut')">
+                <div class="timeline-item" role="button" tabindex="0" onclick="openModal('modal-iut')" style="cursor: pointer;">
                     <div class="timeline-marker"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
@@ -119,9 +123,10 @@
                         </div>
                         <p class="timeline-location">Nancy</p>
                         <p class="timeline-description">Développement d'applications et gestion de bases de données.</p>
+                        <span class="timeline-more">Voir les détails →</span>
                     </div>
                 </div>
-                <div class="timeline-item" onclick="openModal('modal-loritz')">
+                <div class="timeline-item" role="button" tabindex="0" onclick="openModal('modal-loritz')" style="cursor: pointer;">
                     <div class="timeline-marker"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
@@ -130,6 +135,7 @@
                         </div>
                         <p class="timeline-location">Nancy · CPGE</p>
                         <p class="timeline-description">Classe Préparatoire aux Grandes Écoles.</p>
+                        <span class="timeline-more">Voir les détails →</span>
                     </div>
                 </div>
             </div>
@@ -147,7 +153,7 @@
                     </div>
                     <p class="card-company">Secrétariat général de la Défense et de la Sécurité nationale (SGDSN)</p>
                     <p class="card-location">Paris</p>
-                    <p class="card-description">Pendant ce stage de quatre mois, j'ai intégré une équipe et aidé à réaliser un projet en méthode SCRUM et participé à la conception de certains éléments et à des ateliers tels que le DDD ou DOD.</p>
+                    <p class="card-description">Pendant ce stage de quatre mois, j'ai intégré une équipe et aidé à réaliser un projet en méthode SCRUM et participé à la conception de certains éléments et à des ateliers tels que le DDD (Domain-Driven Design) ou DOD (Definition of Done).</p>
                 </div>
                 <div class="experience-card">
                     <div class="card-header">
@@ -179,7 +185,6 @@
                         <span class="tag">PHP</span>
                         <span class="tag">Python</span>
                         <span class="tag">Dart</span>
-
                     </div>
                 </div>
                 <div class="skill-category">
@@ -189,7 +194,25 @@
                     </h3>
                     <div class="skill-tags">
                         <span class="tag">C</span>
+                        <!-- NOUVEAU : Ajout C++ (Technobot) -->
+                        <span class="tag">C++</span>
+                        <span class="tag">Scala</span>
                         <span class="tag">Powershell</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <span class="skill-icon">📐</span>
+                        Méthodologies & Architecture
+                    </h3>
+                    <div class="skill-tags">
+                        <span class="tag">Agile / SCRUM</span>
+                        <!-- NOUVEAU : Ajout Cycle en V (Technobot) -->
+                        <span class="tag">Cycle en V</span>
+                        <span class="tag">Domain-Driven Design (DDD)</span>
+                        <span class="tag">UML / Merise</span>
+                        <span class="tag">RGPD / Sécurité</span>
+                        <span class="tag">CI/CD</span>
                     </div>
                 </div>
                 <div class="skill-category">
@@ -209,25 +232,17 @@
                 <div class="skill-category">
                     <h3 class="skill-category-title">
                         <span class="skill-icon">⚡</span>
-                        Outils
+                        Outils & Environnements
                     </h3>
                     <div class="skill-tags">
-                        <span class="tag">Arduino</span>
-                        <span class="tag">Flutter</span>
-                        <span class="tag">Algorithmie</span>
-                        <span class="tag">Github</span>
-                        <span class="tag">Docker</span>
-                        <span class="tag">LaTeX</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3 class="skill-category-title">
-                        <span class="skill-icon">💻</span>
-                        Environnements
-                    </h3>
-                    <div class="skill-tags">
-                        <span class="tag">Windows</span>
                         <span class="tag">Linux</span>
+                        <span class="tag">Windows</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Github</span>
+                        <span class="tag">Flutter</span>
+                        <span class="tag">Arduino</span>
+                        <span class="tag">LaTeX</span>
+                        <span class="tag">Power BI (notions)</span>
                     </div>
                 </div>
             </div>
@@ -238,12 +253,18 @@
         <div class="container">
             <h2 class="section-title">Projets</h2>
             <div class="projects-list">
-                 <div class="project-card">
+                <div class="project-card">
+                    <div class="project-preview">
+                        <img src="https://api.microlink.io/?url=https://liquidambar.duchene.site&screenshot=true&meta=false&embed=screenshot.url" 
+                             alt="Aperçu du site web du gîte Liquidambar" 
+                             loading="lazy"
+                             onerror="this.parentElement.style.display='none'">
+                    </div>
                     <div class="project-header">
                         <h3 class="project-title">Site web pour gîte</h3>
                         <span class="project-badge">Full Stack</span>
                     </div>
-                    <p class="project-description">Réalisation d'un site web pour un gîte avec un back-office administrateur pour la gestion des réservations. Principal développeur avec support de l'équipe pour la mise en production et la recherche de ressources.</p>
+                    <p class="project-description">Analyse des besoins, développement et mise en production sécurisée d'un site web pour un gîte avec un back-office administrateur pour la gestion des réservations.</p>
                     <p class="project-meta"><strong>2025</strong> • Développeur principal • En ligne</p>
                     <div class="project-tech">
                         <span class="tech-tag">PHP</span>
@@ -256,44 +277,64 @@
                         Voir le site →
                     </a>
                 </div>
+
                 <div class="project-card">
+                    <div class="project-preview">
+                        <img src="https://api.microlink.io/?url=https://ensem-marathonshell.fr/&screenshot=true&meta=false&embed=screenshot.url" 
+                             alt="Aperçu du site web de l'ENSEM Eco-marathon" 
+                             loading="lazy"
+                             onerror="this.parentElement.style.display='none'">
+                    </div>
                     <div class="project-header">
                         <h3 class="project-title">Club Éco Marathon ENSEM</h3>
-                        <span class="project-badge">Web</span>
+                        <span class="project-badge">Web, Com & Partenariats</span>
                     </div>
-                    <p class="project-description">Participation active au club Éco Marathon ENSEM et gestion de l'infrastructure du site web. Reprise et mise à jour de WordPress et du PHP hérité.</p>
-                    <p class="project-meta"><strong>Depuis 2026</strong> • Mainteneur • En ligne</p>
+                    <p class="project-description">Participation active au club Éco Marathon ENSEM : gestion et maintenance du site web (WordPress, PHP), stratégie de communication (LinkedIn, Instagram), recherche de sponsors, réalisation d'un dossier de partenariat, cartes de visite, flyers et représentation du projet lors de salons professionnels sur l'hydrogène et grand public.</p>
+                    <p class="project-meta"><strong>Depuis 2026</strong> • Mainteneur, Communicant & Relations Sponsors • En ligne</p>
                     <div class="project-tech">
                         <span class="tech-tag">WordPress</span>
                         <span class="tech-tag">PHP</span>
-                        <span class="tech-tag">Web Development</span>
+                        <span class="tech-tag">Sponsoring</span>
+                        <span class="tech-tag">Hydrogène</span>
                     </div>
                     <a href="https://ensem-marathonshell.fr/" target="_blank" rel="noopener noreferrer" class="project-link">
                         Voir le site →
                     </a>
                 </div>
+
                 <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Projet de fin de BUT</h3>
-                        <span class="project-badge">Machine Learning</span>
-                    </div>
-                    <p class="project-description">Développement collaboratif d'une application Java intégrant du machine learning pour améliorer l'intelligence des ennemis dans un jeu de type Tower Defense.</p>
-                    <p class="project-meta"><strong>2024-2025</strong> • 4 personnes • Projet de cours (terminé)</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Java</span>
-                        <span class="tech-tag">ML</span>
-                        <span class="tech-tag">Algorithmie</span>
-                    </div>
-                </div>
+    <div class="project-preview">
+        <img src="assets/preview-technobot.jpg" 
+             alt="Modélisation du robot autonome Technobot" 
+             loading="lazy"
+             onerror="this.parentElement.style.display='none'">
+    </div>
+    <div class="project-header">
+        <h3 class="project-title">Projet Technobot</h3>
+        <span class="project-badge">Système Embarqué & Gestion de Projet</span>
+    </div>
+    <p class="project-description">
+        Conception d'un robot chenillé autonome capable d'évoluer sur terrain accidenté (pente, sable, gravier) pour détecter, saisir et déposer une canette. En tant que <strong>superviseur technique et référent auprès du tuteur</strong>, j'ai assuré le suivi d'avancement de l'équipe de 6 et piloté l'architecture logicielle en C++ sur Arduino (machine à 9 états finis), la simulation sous Wokwi ainsi que l'intégration des capteurs (laser ToF VL53L0X en I2C, ultrasons HC-SR04) et de la motorisation.
+    </p>
+    <p class="project-meta"><strong>2025-2026</strong> • Référent tuteur & Superviseur technique (6 pers.) • Cycle en V & Budget 300 €</p>
+    <div class="project-tech">
+        <span class="tech-tag">C++</span>
+        <span class="tech-tag">Arduino</span>
+        <span class="tech-tag">I2C / PWM</span>
+        <span class="tech-tag">Machine à états</span>
+        <span class="tech-tag">Wokwi</span>
+        <span class="tech-tag">Cycle en V</span>
+    </div>
+</div>
+
                 <div class="project-card">
                     <div class="project-header">
                         <h3 class="project-title">Projet SAMI</h3>
                         <span class="project-badge">Ingénierie Système</span>
                     </div>
                     <p class="project-description">Programmation d'un robot Lego pour résoudre le problème du voyageur de commerce, intégrant optimisation mathématique, automatique et géolocalisation réseau Optitrack. Travail en équipe spécialisée (7 personnes : 3 Maths, 2 Autom, 2 Info).</p>
-                    <p class="project-meta"><strong>2026</strong> • Développeur Info • En cours</p>
+                    <p class="project-meta"><strong>2026</strong> • Développeur Info • Terminé et noté</p>
                     <div class="project-tech">
-                        <span class="tech-tag">C++</span>
                         <span class="tech-tag">Python</span>
                         <span class="tech-tag">Automatique</span>
                         <span class="tech-tag">TCP/IP</span>
@@ -302,6 +343,21 @@
                         Voir le dépôt →
                     </a>
                 </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Projet de fin de BUT</h3>
+                        <span class="project-badge">Machine Learning</span>
+                    </div>
+                    <p class="project-description">Développement collaboratif d'une application Java intégrant du machine learning pour améliorer l'intelligence des ennemis et optimiser leurs trajectoires dans un jeu de type Tower Defense.</p>
+                    <p class="project-meta"><strong>2024-2025</strong> • 4 personnes • Projet de cours (terminé)</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">ML</span>
+                        <span class="tech-tag">Algorithmie</span>
+                    </div>
+                </div>
+
                 <div class="project-card">
                     <div class="project-header">
                         <h3 class="project-title">Comics Classifier</h3>
@@ -315,6 +371,7 @@
                         <span class="tech-tag">Machine Learning</span>
                     </div>
                 </div>
+
                 <div class="project-card">
                     <div class="project-header">
                         <h3 class="project-title">MiniBash</h3>
@@ -332,6 +389,7 @@
                         Voir le dépôt →
                     </a>
                 </div>
+
                 <div class="project-card">
                     <div class="project-header">
                         <h3 class="project-title">Trace Rayon</h3>
@@ -351,7 +409,7 @@
         </div>
     </section>
 
-    <section class="section section-certifications">
+    <section class="section section-certifications" id="certification">
         <div class="container">
             <h2 class="section-title">Certifications</h2>
             <div class="certifications-grid">
@@ -360,6 +418,12 @@
                     <h3 class="cert-title">MOOC CNIL</h3>
                     <p class="cert-description">Correspondant de Données Personnelles (DPO)</p>
                     <p class="cert-meta">Complété</p>
+                </div>
+                <div class="certification-card">
+                    <span class="cert-icon">⚡</span>
+                    <h3 class="cert-title">Habilitation électrique</h3>
+                    <p class="cert-description">Titre d'habilitation pour les opérations d'ordre électrique</p>
+                    <p class="cert-meta">Valide</p>
                 </div>
             </div>
         </div>
@@ -382,7 +446,7 @@
                 <div class="interest-card">
                     <span class="interest-icon">🥋</span>
                     <h3 class="interest-title">Judo</h3>
-                    <p class="interest-description">18 ans de pratique<br>Ceinture noire</p>
+                    <p class="interest-description">20 ans de pratique<br>Ceinture noire</p>
                 </div>
                 <div class="interest-card">
                     <span class="interest-icon">🎮</span>
@@ -392,7 +456,7 @@
                 <div class="interest-card">
                     <span class="interest-icon">🎹</span>
                     <h3 class="interest-title">Piano</h3>
-                    <p class="interest-description">14 ans de pratique</p>
+                    <p class="interest-description">16 ans de pratique</p>
                 </div>
             </div>
         </div>
